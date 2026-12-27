@@ -1,10 +1,10 @@
 # Pocket Worlds
 
-54 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
+57 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
 
 ## Portfolio lettering
 
-Try `signature` for a spring-loaded particle wordmark or `postcard` for a paper collage. Both accept a custom `text` option. Use a display name or a few words. Provide real HTML text for screen readers and keep links accessible above the canvas.
+Try `signature` for a spring-loaded particle wordmark or `postcard` for a paper collage. For a drafting grid with an interactive lens, try `blueprint`. All three accept a custom `text` option. Use a display name or a few words. Provide real HTML text for screen readers and keep links accessible above the canvas.
 
 ```js
 import { world } from './worlds.mjs'
@@ -84,8 +84,11 @@ Keep navigation and important text outside this decorative layer. Give the host 
 | atlas | Spin the planet (Blue Marble) |
 | hollow | Power the wheel (Mosswood Mill) |
 | postcard | Move the cutouts (Paper Garden) |
+| lanterns | Gather the floating lights (Paper Wishes) |
+| ribbon | Shape moving filaments (Light Loom) |
+| blueprint | Move the lens over a wordmark (Drafting Table) |
 
-The embedded scenes are visual only, including the piano and waveform. Seeds vary details such as stars, foliage or particle positions. Pick a layout with `footer.remix(42)`, rotate colors in degrees with `footer.tint(-35)` or set a playback multiplier with `footer.pace(0.75)`. Canvas animation sleeps offscreen and while the tab is hidden. Call `footer.destroy()` before removing the host.
+The embedded scenes are visual only, including the piano and waveform. Seeds vary details such as stars, foliage or particle positions. Pick a layout with `footer.remix(42)`, rotate colors in degrees with `footer.tint(-35)` or set a playback multiplier with `footer.pace(0.75)`. Canvas starts at display resolution up to 3840 pixels wide and can reduce its moving resolution after slow frames. Pausing restores the original resolution. Canvas animation sleeps offscreen and while the tab is hidden. Call `footer.destroy()` before removing the host.
 
 ## Railway
 

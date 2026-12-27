@@ -9,7 +9,7 @@ function noise(x,y=0){
  u*=u*(3-2*u);v*=v*(3-2*v)
  return mix(mix(hash(i),hash(i+1),u),mix(hash(i+457),hash(i+458),u),v)
 }
-export const scenes=['coast','timber','shoal','prairie','metro','orbit','relief','abyss','mesa','signal','embers','aurora','tempest','tideline','eclipse','falls','rally','pagoda','mills','regatta','chalet','airshow','viaduct','fair','record','keys','billiards','pendula','rope','mercury','wax','fabric','sand','prism','grove','wings','pond','silk','seeds','cavern','cranes','terminal','knot','orrery','arcade','press','chart','glass','festival','signature','atlas','hollow','postcard']
+export const scenes=['coast','timber','shoal','prairie','metro','orbit','relief','abyss','mesa','signal','embers','aurora','tempest','tideline','eclipse','falls','rally','pagoda','mills','regatta','chalet','airshow','viaduct','fair','record','keys','billiards','pendula','rope','mercury','wax','fabric','sand','prism','grove','wings','pond','silk','seeds','cavern','cranes','terminal','knot','orrery','arcade','press','chart','glass','festival','signature','atlas','hollow','postcard','lanterns','ribbon','blueprint']
 export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
  if(!scenes.includes(scene))throw Error('Unknown scene')
  text=String(text).trim().slice(0,36)||'Akshit'
@@ -17,7 +17,7 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
  view.style.cssText='display:block;width:100%;height:100%;pointer-events:auto'
  view.setAttribute('aria-hidden','true')
  host.append(view)
- let w,scale,c,base,draw,t=0,last=0,id,visible=false,x=-900,y=-900,dt=0,tap=0,breeze=0
+ let w,scale,c,slow=0,ratio=1,base,draw,t=0,last=0,id,visible=false,x=-900,y=-900,dt=0,tap=0,breeze=0
  function canvas(){
   const el=document.createElement('canvas')
   el.width=Math.ceil(w*scale);el.height=Math.ceil(h*scale)
@@ -163,14 +163,13 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   const fish=Array.from({length:Math.ceil(w/19)},(_,i)=>({u:R()*w,v:R()*h,a:R()*6,s:.5+R()}))
   for(const f of fish)f.a=sin(f.a)*.24
   const glyphs=['   .:o.  /','<°)))><','>=={•>','~:><(((°>']
-  let before=0
-  return ()=>{
-   let dt=min(.06,t-before);before=t
+  
    c.font='12px monospace'
    for(let j=0;j<h;j+=14)for(let i=0;i<w;i+=10){
     const k=sin(i*.012+t+sin(j*.031))+cos(j*.04+i*.005-t*.7)
     c.fillStyle=k>1.56?'#867a60':'#473d32';c.fillText(k>1.78?'≈':k>1?'~':'·',i,j)
    }
+  return ()=>{
    fish.forEach((f,i)=>{
     const a=f.u-x,b=f.v-y,r=hypot(a,b)
     const heading=r<139?Math.atan2(b,a):.47*sin(f.u/230+t*.8)+.27*cos(f.v/70+t*.5)+sin(i)*.17
@@ -191,7 +190,7 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   sky('#f3dfad','#fff6db','#efbe61','#48502b')
   oval(w*.7,166,92,'#fff9db')
   ridge(338,87,'#c3ad60');ridge(395,100,'#7b843e');ridge(454,115,'#34482a')
-  const flowers=Array.from({length:floor(w*.56)},(_,i)=>({a:R()*w,b:295+170*R(),l:R()*215+39,r:R()*10+4,col:['#ffab0a','#f04a19','#fff4cc','#ed6014'][i%4],i})).sort((a,b)=>a.b-b.b)
+  const flowers=Array.from({length:floor(w*.29)},(_,i)=>({a:R()*w,b:295+170*R(),l:R()*215+39,r:R()*10+4,col:['#ffab0a','#f04a19','#fff4cc','#ed6014'][i%4],i})).sort((a,b)=>a.b-b.b)
   return ()=>{
    birds(frac(.23+t*.03)*(w+200)-150,70,5)
    for(const {a,b,l,r,col,i} of flowers){
@@ -200,8 +199,8 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
     const u=a+bend,v=b-l+bend*bend/l*.55
     c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(a,b-l*.68,u,v);c.lineWidth=r*.15;c.strokeStyle=i%2?'#344324':'#758238';c.stroke()
     oval(a+bend*.22+7,b-l*.48,r*1.65,'#566c28',r*.33,-.61)
-    for(let j=0;j<7;j++){
-     const ang=j*tau/7+bend*.01
+    for(let j=0;j<6;j++){
+     const ang=j*tau/6+bend*.01
      oval(u+cos(ang)*r*.77,v+sin(ang)*r*.63,r*.85,col,r*.44,ang)
     }
     oval(u,v,r*.46,i%3?'#522812':'#f3a20d')
@@ -270,7 +269,7 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
      c.stroke()
     }
     c.globalAlpha=1
-    for(let i=0;i<1800;i++){
+    for(let i=0;i<1040;i++){
      const r=155+hash(i)*min(540,w*.65),angle=i+t*1220/pow(r,1.5)
      const u=r*cos(angle),v=r*sin(angle)*.31+hash(i+41)*8
      if((side===0)===(v<0)&&abs(r-216)>6&&abs(r-347)>10){
@@ -286,14 +285,14 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   rect(0,0,w,h,'#f4ebd3')
   const k=R()*6
   return ()=>{
-   for(let j=-70;j<580;j+=6){
+   for(let j=-70;j<580;j+=8){
     const p=[]
-    for(let i=-1;i<w+6;i+=4){
+    for(let i=-1;i<w+10;i+=8){
      let d=hypot(i-x,j-y)
      let z=sin(i*.008+t*.6+k+cos(j*.018))*42+27*cos(i*.015-j*.021-t*.5)+88*cos(j*.011+i*.003)
      p.push(i,j+z*.84-95*exp(-d*d/15500))
     }
-    path([...p,w,620,-1,620],'#f4ebd3');path(p,j%30===0?'#dd431c':'#22271f',1.25)
+    path(p,j%40===2?'#dd431c':'#22271f',1.25)
    }
   }
  }
@@ -408,20 +407,25 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   stars(R);ridge(393,109,'#173946');ridge(449,115,'#071922')
   for(let i=0;i<w;i+=6)pine(i,456,20+R()*65,'#051114')
   const phase=R()*5
+  const curtain=document.createElement('canvas')
+  curtain.width=Math.ceil(w*.56);curtain.height=190
+  const ctx=curtain.getContext('2d');ctx.scale(.56,.56)
   return ()=>{
+   const main=c;c=ctx;c.clearRect(0,0,w+2,340)
    c.save();c.globalCompositeOperation='lighter'
    for(let j=0;j<2;j++){
     const g=c.createLinearGradient(0,0,0,-205)
     g.addColorStop(0,'#54ffb200');g.addColorStop(.12,j?'#24ffad':'#7bc0ee');g.addColorStop(.46,'#24bb9150');g.addColorStop(1,'#ff80dc00')
-    for(let i=-30;i<w+30;i+=2){
+    for(let i=-30;i<w+30;i+=3){
      const u=i*.009+phase+j*3,q=sin(u*.38+t*.39)+.32*cos(u*1.4+t*.6)
      const v=176+j*30+62*q+sin(u*3+q*6)*15+(y-200)*near(i,200,160)*.48
      c.save();c.translate(i,v);c.transform(1,0,.17*sin(t*.4+j),1,0,0)
      c.globalAlpha=(.15+.78*noise(i/80,t*.5+j))*(.43+.47*hash(i+j))
-     rect(0,-205,2.3,205,g);c.restore()
+     rect(0,-205,3.6,205,g);c.restore()
     }
    }
-   c.restore()
+   c.restore();c=main;c.save();c.globalCompositeOperation='lighter'
+   c.drawImage(curtain,0,0,w,340);c.restore()
   }
  }
  function tempest(R){
@@ -764,18 +768,23 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
  }
  function keys(R){
   sky('#301417','#942827','#3e1417')
-  const n=max(9,floor(w/58)),l=w/n,notes=series(n,()=>R()*8)
+  const n=max(9,floor(w/59)),l=w/n,notes=series(n,()=>R()*8),depth=series(n,()=>0)
+  grain(R)
+  const ivory=c.createLinearGradient(0,110,0,355)
+  ;['#9a774d','#eee4cf','#fffaf1','#fcf2da','#cfae81'].forEach((col,i)=>ivory.addColorStop([0,.13,.41,.96,1][i],col))
+  for(let j=0;j<4;j++)rect(0,98+j*2,w,2,['#4c210e','#e8b063','#ffe09d','#4c210e'][j])
   return ()=>{
    for(let k=0;k<n;k++){
-    const a=k*l,v=near(a+l*.5,260,63)*15+max(0,cos(t*3+notes[k]))**35*8
-    rect(a,110,l-2,253-v,'#ae8864');rect(a,110,l-2,241-v,v>9?'#ffc955':'#fffae5')
+    const a=k*l,target=near(a+l*.5,240,61)*21+max(0,cos(t*3+notes[k]))**35*11
+    const v=depth[k]+= (target-depth[k])*(1-exp(-dt*18))
+    rect(a,110,l-2,253-v,'#ae8864');rect(a,110,l-2,241-v,v>10?'#ffd672':ivory)
     if(v>3)glow(a+l*.5,80,68,'#ffca397a')
     oval(a+l*.5,96-frac(t*.46+notes[k])*80,2+v*.2,'#ffc65a')
    }
    for(let k=1;k<n;k++)if(![0,3].includes(k%7)){
     const a=k*l
     rect(a-l*.31,110,l*.62,143,'#130f0c');rect(a-l*.25,112,l*.5,125,'#272220')
-    rect(a-l*.23,234,l*.46,4,'#65574b')
+    rect(a-l*.25,117,2,113,'#695944');rect(a-l*.23,234,l*.46,4,'#65574b')
    }
   }
  }
@@ -837,7 +846,7 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
  }
  function rope(R){
   rect(0,0,w,h,'#1d1f22')
-  const ropes=series(13,()=>series(77,()=>({d:0,v:0})))
+  grain(R);const ropes=series(13,()=>series(77,()=>({d:0,v:0})))
   const phase=R()*7
   return ()=>{
    for(const [j,line] of ropes.entries()){
@@ -851,7 +860,10 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
      }
      for(const p of line)p.d+=p.v*dt/6
     }
-    poly(77,i=>[i*w/76,b+line[i].d+sin(i*PI/76)*29*sin(t*2+i*.11+j*.3+phase)],['#f6ce58','#f77740','#f5f0d5','#80ccaf'][j%4],4)
+    const level=i=>b+line[i].d+sin(i*PI/76)*29*sin(t*2+i*.11+j*.3+phase)
+    const bead=38+33*sin(t*.71+j*.57)
+    poly(77,i=>[i*w/76,level(i)],['#f6ce58','#f77740','#f5f0d5','#80ccaf'][j%4],3)
+    const i=floor(bead);sphere(bead*w/76,mix(level(i),level(i+1),frac(bead)),10,'#fffde9','#eca265','#451e10')
    }
   }
  }
@@ -900,7 +912,7 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   rect(0,0,w,h,'#242222')
   const phase=R()*6
   return ()=>{
-   const n=Math.ceil(w/27)
+   const n=Math.ceil(w/36)
    function point(i,j){
     const a=w*i/n,b=j*26,k=sin(a*.016+b*.009+t*2+phase),r=near(a,b,150)
     return [a+17*k+16*sin(b*.02+t)+r*(a-x)*.53,b+30*cos(a*.012+t*1.6+phase)+15*k-r*92]
@@ -918,9 +930,12 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   sky('#0c191b','#184743','#0c191b')
   grain(R)
   const r=min(w/254,1)
+  stars(R,w*.3)
+  for(let j=0;j<9;j++)rim(w/2,221,224+28*j,'#ffdf9b29',1)
+  for(let j=0;j<144;j++)local(w/2,221,j*tau/144,1,()=>rect(0,234,1.5,j%6?11:27,'#ffda9073'))
   return ()=>{
    local(w/2,221,wind()*.49,r,()=>{
-    const p=frac(t*.078+.21),flip=PI*unit((p-.88)/.12)
+    glow(0,5,185,'#ffce563d');const p=frac(t*.078+.21),flip=PI*unit((p-.88)/.12)
     c.rotate(flip)
     for(const k of [-1,1]){
      rect(-138,k*186-10,276,20,'#b47837');rect(-138,k*186-10,276,3,'#ffdf95')
@@ -1477,22 +1492,114 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
    }
   }
  }
+ function lanterns(R){
+  sky('#130f1d','#421923','#bc4528')
+  stars(R)
+  ridge(386,91,'#632327');ridge(442,84,'#361521')
+  for(let i=0;i<w;i+=14){
+   const v=393+R()*44
+   rect(i,v,15,70,'#140f1a');path([i-3,v,i+7,v-10,i+18,v],'#140f1a')
+   if(R()>.36)rect(i+6,v+5,3,6,'#ffa55a')
+  }
+  const lights=series(max(45,w/12),i=>({a:R()*w,k:R(),s:.12+Math.pow(R(),5)*1.32,i,offset:0}))
+  lights.sort((a,b)=>a.s-b.s)
+  return ()=>{
+   for(const p of lights){
+    const {a,k,s,i}=p,v=516-frac(k+t*(.02+.035*s))*655
+    p.offset+=((x-a)*near(a,v,169)*.68-p.offset)*min(1,dt*3)
+    const u=a+sin(k*51+t*.85)*24+p.offset
+    local(u,v,sin(i+t)*.13,s,()=>{
+     glow(0,0,100,'#ff470a79')
+     const g=c.createLinearGradient(0,-58,0,0)
+     ;['#a61e0c','#fb5513','#ff9b1d','#fff39c'].forEach((col,j)=>g.addColorStop(j/3,col))
+     path([-17,0,-26,-42,-21,-58,21,-58,26,-42,17,0],g)
+     for(let j=-2;j<=2;j++)path([j*7,0,j*11,-42,j*9,-58],'#8e24164d',1.2)
+     oval(0,-58,21,'#ff7322',4);oval(0,0,17,'#84300c',4)
+     oval(0,-3,5,'#fff8ce',7+2*sin(t*9+i))
+     glow(0,-5,23,'#ffe082')
+    })
+   }
+  }
+ }
+ function ribbon(R){
+  rect(0,0,w,h,'#090907')
+  const k=R()*6
+  const g=c.createLinearGradient(0,0,w,h)
+  ;['#ea390c','#ffb53d','#fffacb','#76ecb9','#029f93'].forEach((col,i)=>g.addColorStop(i/4,col))
+  return ()=>{
+   const n=Math.ceil(w/10)
+   c.globalCompositeOperation='lighter'
+   for(let j=0;j<72;j++){
+    const p=[],q=j/71
+    for(let i=0;i<=n;i++){
+     const a=i*w/n,u=i/n*tau,z=sin(u*1.4+t*.83+q*2+k),b=225+z*82+cos(u*2.2-q*3-t*.62)*68
+     p.push(a,b+(y-b)*near(a,b,164)*.93)
+    }
+    c.globalAlpha=.38+.28*cos(j*.15)
+    path(p,g,j%9===0?2:1)
+    if(j%7===0){
+     c.globalAlpha=.055;path(p,g,18)
+     const m=floor(frac(t*.14+hash(j))*n)*2
+     glow(p[m],p[m+1],21,'#ffea98')
+    }
+   }
+   c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  }
+ }
+ function blueprint(R){
+  rect(0,0,w,h,'#ebe9db')
+  for(let i=0;i<w;i+=18)rect(i,0,.75,h,'#49452d26')
+  for(let j=0;j<h;j+=18)rect(0,j,w,.75,'#49452d26')
+  grain(R)
+  c.font='bold 300px Arial'
+  const size=min(304,300*w*.81/c.measureText(text).width)
+  c.font='bold '+size+'px Arial';c.textAlign='center'
+  const b=214+size*.32
+  c.strokeStyle='#26251d';c.lineWidth=1.4;c.strokeText(text,w/2,b)
+  for(const j of [b,b-size*.7,b+size*.18])rect(0,j,w,.8,'#1f251d8c')
+  for(let i=0;i<text.length;i++){
+   const a=w/2-c.measureText(text).width/2+c.measureText(text.slice(0,i)).width
+   rect(a,37,.8,343,'#1a241975')
+   rim(a,b,5,'#42351f')
+  }
+  return ()=>{
+   const u=x<0?w*(.5+.34*sin(t*.72)):x,v=y<0?212:y,r=min(w*.24,133)
+   c.save();c.beginPath();c.arc(u,v,r,0,tau);c.clip()
+   rect(0,0,w,h,'#ff571c')
+   c.font='bold '+size+'px Arial';c.fillStyle='#211e18';c.textAlign='center';c.fillText(text,w/2,b)
+   c.restore()
+   rim(u,v,r+5,'#fc5212');path([u,0,u,h],'#f84a1680',1)
+   path([0,v,w,v],'#f84a1680',1)
+  }
+ }
  function resize(){
   const {width,height}=host.getBoundingClientRect()
   if(!width||!height)return
   w=width*h/height;scale=min(devicePixelRatio*height/h,3840/w,2.5)
   c=canvas();base=c.canvas
   let n=Number(seed)*139
-  draw=({coast,timber,shoal,prairie,metro,orbit,relief,abyss,mesa,signal,embers,aurora,tempest,tideline,eclipse,falls,rally,pagoda,mills,regatta,chalet,airshow,viaduct,fair,record,keys,billiards,pendula,rope,mercury,wax,fabric,sand,prism,grove,wings,pond,silk,seeds,cavern,cranes,terminal,knot,orrery,arcade,press,chart,glass,festival,signature,atlas,hollow,postcard})[scene](()=>hash(++n))
-  view.width=base.width;view.height=base.height;c=view.getContext('2d');c.scale(scale,scale)
-  dt=0;paint()
+  draw=({coast,timber,shoal,prairie,metro,orbit,relief,abyss,mesa,signal,embers,aurora,tempest,tideline,eclipse,falls,rally,pagoda,mills,regatta,chalet,airshow,viaduct,fair,record,keys,billiards,pendula,rope,mercury,wax,fabric,sand,prism,grove,wings,pond,silk,seeds,cavern,cranes,terminal,knot,orrery,arcade,press,chart,glass,festival,signature,atlas,hollow,postcard,lanterns,ribbon,blueprint})[scene](()=>hash(++n))
+  slow=0;resolution(1)
+  paint()
+ }
+ function resolution(value){
+  ratio=value
+  view.width=Math.ceil(base.width*ratio);view.height=Math.ceil(base.height*ratio)
+  c=view.getContext('2d',{alpha:false})
+  c.scale(scale*ratio,scale*ratio)
  }
  function paint(){
   if(!draw)return
   c.drawImage(base,0,0,base.width/scale,base.height/scale);draw()
  }
  function frame(now){
-  if(!last||now-last>=1000/32){
+  if(!last||now-last>=1000/65){
+   // Keep native detail unless sustained slow frames call for a smaller moving layer.
+   if(last&&now-last>42)slow++
+   else slow=max(0,slow-1)
+   if(slow>=5&&view.width>1560){
+    resolution(max(1440/base.width,ratio*.73));slow=0
+   }
    dt=last?min(.05,(now-last)/1000)*speed:0;t+=dt;breeze+=(focus()*2-1-breeze)*(1-exp(-dt*7))
    last=now;paint()
   }
@@ -1500,6 +1607,7 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
  }
  function sync(){
   cancelAnimationFrame(id);last=0
+  if(paused&&base&&ratio<1){resolution(1);dt=0;paint()}
   if(visible&&!paused&&!document.hidden)id=requestAnimationFrame(frame)
  }
  function pointer(e){

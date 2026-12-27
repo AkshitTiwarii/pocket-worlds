@@ -1,6 +1,17 @@
 # Pocket Worlds
 
-Twelve interactive footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
+54 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
+
+## Portfolio lettering
+
+Try `signature` for a spring-loaded particle wordmark or `postcard` for a paper collage. Both accept a custom `text` option. Use a display name or a few words. Provide real HTML text for screen readers and keep links accessible above the canvas.
+
+```js
+import { world } from './worlds.mjs'
+const banner = world(document.querySelector('#banner'), {
+  scene: 'signature', text: 'Your name', hue: 15
+})
+```
 
 ## Add a landscape
 
@@ -31,8 +42,50 @@ Keep navigation and important text outside this decorative layer. Give the host 
 | mesa | Guide hot air balloons |
 | signal | Amplify a simulated waveform |
 | embers | Part rising sparks |
+| aurora | Bend the lights (Polar Silk) |
+| tempest | Call down lightning (Storm Front) |
+| tideline | Push back the tide (Tidal Lace) |
+| eclipse | Slide the moon (Totality) |
+| falls | Deflect the spray (Hidden Falls) |
+| rally | Control the throttle (Salt Run) |
+| pagoda | Scatter the petals (Vermilion) |
+| mills | Turn up the wind (Low Country) |
+| regatta | Heel the sails (Close Hauled) |
+| chalet | Blow the snow (First Snow) |
+| airshow | Pilot the plane (Skywriter) |
+| viaduct | Change traffic speed (Rush Hour) |
+| fair | Spin the wheel (Midway) |
+| record | Guide the stylus (Side B) |
+| keys | Play the keys (Ivory) |
+| billiards | Break the rack (Corner Pocket) |
+| pendula | Nudge the pendulums (Phase Shift) |
+| rope | Pluck a cord (Tension) |
+| mercury | Move the magnet (Quicksilver) |
+| wax | Pull the wax (Lava Lamp) |
+| fabric | Lift the fabric (Checkmate) |
+| sand | Tilt the glass (Borrowed Time) |
+| prism | Turn the prism (Kaleidoscope) |
+| grove | Light up the fungi (Understory) |
+| wings | Gather butterflies (Monarchs) |
+| pond | Feed the koi (Stillwater) |
+| silk | Stretch the web (Dewpoint) |
+| seeds | Release the seeds (Wishful) |
+| cavern | Scatter the bats (Nightfall) |
+| cranes | Lead the cranes (Folded Flight) |
+| terminal | Decode the rain (Green Screen) |
+| knot | Rotate the knot (Trefoil) |
+| orrery | Fast-forward time (Clockwork) |
+| arcade | Tap to jump (Jump Start) |
+| press | Shift the plates (Offset) |
+| chart | Connect the stars (Star Atlas) |
+| glass | Move the light (Rose Window) |
+| festival | Launch a firework (Encore) |
+| signature | Brush the letters (Scattertype) |
+| atlas | Spin the planet (Blue Marble) |
+| hollow | Power the wheel (Mosswood Mill) |
+| postcard | Move the cutouts (Paper Garden) |
 
-Pick a layout with `footer.remix(42)`, rotate colors in degrees with `footer.tint(-35)` or set a playback multiplier with `footer.pace(0.75)`. Canvas animation sleeps offscreen and while the tab is hidden. Call `footer.destroy()` before removing the host.
+The embedded scenes are visual only, including the piano and waveform. Seeds vary details such as stars, foliage or particle positions. Pick a layout with `footer.remix(42)`, rotate colors in degrees with `footer.tint(-35)` or set a playback multiplier with `footer.pace(0.75)`. Canvas animation sleeps offscreen and while the tab is hidden. Call `footer.destroy()` before removing the host.
 
 ## Railway
 

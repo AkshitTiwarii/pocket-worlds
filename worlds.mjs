@@ -190,6 +190,12 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
   sky('#f3dfad','#fff6db','#efbe61','#48502b')
   oval(w*.7,166,92,'#fff9db')
   ridge(338,87,'#c3ad60');ridge(395,100,'#7b843e');ridge(454,115,'#34482a')
+  const petals=new Path2D()
+  for(let j=0;j<6;j++){
+   const a=j*tau/6
+   petals.moveTo(cos(a)*1.62,sin(a)*1.62)
+   petals.ellipse(cos(a)*.77,sin(a)*.77,.85,.44,a,0,tau)
+  }
   const flowers=Array.from({length:floor(w*.29)},(_,i)=>({a:R()*w,b:295+170*R(),l:R()*215+39,r:R()*10+4,col:['#ffab0a','#f04a19','#fff4cc','#ed6014'][i%4],i})).sort((a,b)=>a.b-b.b)
   return ()=>{
    birds(frac(.23+t*.03)*(w+200)-150,70,5)
@@ -199,10 +205,8 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
     const u=a+bend,v=b-l+bend*bend/l*.55
     c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(a,b-l*.68,u,v);c.lineWidth=r*.15;c.strokeStyle=i%2?'#344324':'#758238';c.stroke()
     oval(a+bend*.22+7,b-l*.48,r*1.65,'#566c28',r*.33,-.61)
-    for(let j=0;j<6;j++){
-     const ang=j*tau/6+bend*.01
-     oval(u+cos(ang)*r*.77,v+sin(ang)*r*.63,r*.85,col,r*.44,ang)
-    }
+    c.save();c.translate(u,v);c.rotate(bend*.01);c.scale(r,r)
+    c.fillStyle=col;c.fill(petals);c.restore()
     oval(u,v,r*.46,i%3?'#522812':'#f3a20d')
    }
   }
@@ -255,11 +259,11 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
    img.data[k+3]=255
   }
   ctx.putImageData(img,0,0)
-  glow(a,225,263,'#da3b1140')
-  return ()=>{
-   c.save();c.translate(a,230);c.rotate(-.24+.095*sin(t*.35))
-   for(let side=0;side<2;side++){
-    if(side)c.drawImage(planet,-134,-134,268,268)
+  // Bake both halves separately so the planet still occludes the far side.
+  const rings=[0,1].map(side=>{
+   const main=c,layer=document.createElement('canvas')
+   layer.width=Math.ceil(1360*scale);layer.height=Math.ceil(434*scale)
+   c=layer.getContext('2d');c.scale(layer.width/1360,layer.height/434);c.translate(680,217)
     for(let r=152;r<min(675,w*.72+100);r+=1.45){
      if(abs(r-216)<7||abs(r-347)<11||abs(r-270)<2)continue
      c.globalAlpha=(.23+hash(r)*.63)*min(1,410/r)*(.81+.19*sin(r*.083))
@@ -269,6 +273,15 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
      c.stroke()
     }
     c.globalAlpha=1
+   c=main
+   return layer
+  })
+  glow(a,225,263,'#da3b1140')
+  return ()=>{
+   c.save();c.translate(a,230);c.rotate(-.24+.095*sin(t*.35))
+   for(let side=0;side<2;side++){
+    if(side)c.drawImage(planet,-134,-134,268,268)
+    c.drawImage(rings[side],-680,-217,1360,434)
     for(let i=0;i<1040;i++){
      const r=155+hash(i)*min(540,w*.65),angle=i+t*1220/pow(r,1.5)
      const u=r*cos(angle),v=r*sin(angle)*.31+hash(i+41)*8
@@ -955,17 +968,25 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
  function prism(R){
   rect(0,0,w,h,'#150d13')
   const shapes=series(24,()=>[R()*340,R()*170,R()*90,R()*tau])
+  // All sixteen mirrored sectors use the same moving drawing.
+  const wedge=document.createElement('canvas')
+  wedge.width=Math.ceil(254*scale);wedge.height=Math.ceil(600*scale)
+  const ctx=wedge.getContext('2d')
+  ctx.scale(wedge.width/254,wedge.height/600);ctx.translate(0,600)
   return ()=>{
-   local(w*.5,230,t*.08+wind(),1,()=>{
-    for(let j=0;j<16;j++)local(0,0,tau*(j+j%2)/16,1,()=>{
-     if(j%2)c.scale(-1,1)
-     c.beginPath();c.moveTo(0,0);c.lineTo(0,-w-h);c.lineTo((w+h)*.42,-w-h);c.closePath();c.clip()
+   const main=c;c=ctx;c.fillStyle='#150d13';c.fillRect(0,-600,254,600)
      for(const [a,b,r,k] of shapes){
       const u=sin(t*.47+k)*r,v=-a+cos(t*.66+k)*67
       const col=['#ff7259','#f4c53d','#ffeff0','#27a492','#721d39'][floor(k*4)%5]
       poly(4,i=>[u+r*sin(i*PI/2+t+k),v+r*cos(i*PI/2+t+k)],col)
       rim(u,v,b,col,7)
      }
+   c=main
+   local(w*.5,230,t*.08+wind(),1,()=>{
+    for(let j=0;j<16;j++)local(0,0,tau*(j+j%2)/16,1,()=>{
+     if(j%2)c.scale(-1,1)
+     c.beginPath();c.moveTo(0,0);c.lineTo(0,-w-h);c.lineTo((w+h)*.42,-w-h);c.closePath();c.clip()
+     c.drawImage(wedge,0,-600,254,600)
     })
    })
   }
@@ -1590,7 +1611,11 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,pau
  }
  function paint(){
   if(!draw)return
-  c.drawImage(base,0,0,base.width/scale,base.height/scale);draw()
+  if(scene==='ribbon')rect(0,0,w+1,h+1,'#090907')
+  else if(scene==='fabric')rect(0,0,w+1,h+1,'#242222')
+  else if(scene==='prism')rect(0,0,w+1,h+1,'#150d13')
+  else c.drawImage(base,0,0,base.width/scale,base.height/scale)
+  draw()
  }
  function frame(now){
   if(!last||now-last>=1000/65){

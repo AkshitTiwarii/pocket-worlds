@@ -1,6 +1,20 @@
 # Pocket Worlds
 
-74 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
+80 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
+
+## Pixel art, dither and ASCII
+
+These scenes render locally in `worlds.mjs`. Give the host a height, then call `world` once. Use `play(false)` to pause and `destroy()` on unmount. For a quieter waterfall, disable the passing traffic and wildlife independently.
+
+```js
+import { world } from './worlds.mjs'
+
+const view = world(document.querySelector('#banner'), {
+  scene: 'falls', speed: 0.8, train: false, boat: false, wildlife: false
+})
+```
+
+For an ASCII name, use `{ scene: 'terminal', text: 'Your name' }`. Include the name in accessible HTML too.
 
 ## Illustrated films
 
@@ -62,7 +76,13 @@ Keep navigation and important text outside this decorative layer. Give the host 
 | tempest | Call down lightning (Storm Front) |
 | tideline | Push back the tide (Tidal Lace) |
 | eclipse | Slide the moon (Totality) |
-| falls | Deflect the spray (Hidden Falls) |
+| falls | Steer the spray under the railway bridge |
+| supper | Swing the lanterns outside Midnight Ramen |
+| beacon | Turn the light at Cape Ember |
+| saturn | Tilt Cassini’s rings above the horizon |
+| dunes | Guide a flock over the dunes |
+| luna | Guide an ASCII moth |
+| contour | Move the sun behind a landscape of glyphs |
 | rally | Control the throttle (Salt Run) |
 | pagoda | Scatter the petals (Vermilion) |
 | mills | Turn up the wind (Low Country) |
@@ -88,7 +108,7 @@ Keep navigation and important text outside this decorative layer. Give the host 
 | seeds | Release the seeds (Wishful) |
 | cavern | Scatter the bats (Nightfall) |
 | cranes | Lead the cranes (Folded Flight) |
-| terminal | Decode the rain (Green Screen) |
+| terminal | Reveal a custom name in the falling characters |
 | knot | Rotate the knot (Trefoil) |
 | orrery | Fast-forward time (Clockwork) |
 | arcade | Tap to jump (Jump Start) |

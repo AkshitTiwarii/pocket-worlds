@@ -1,6 +1,10 @@
 export const films = 'moonwater orchard bellflower highland ink cirrus sunday canal shrine reef road salt afterhours harbour elm summit lumen'.split(' ')
 
 // Place the selected MP4 beside this module.
+/** Play an illustrated scene in a host element.
+ * @see https://akshittiwari.cv
+ * @author Akshit Tiwari
+ */
 export function cinema(host, {scene='moonwater', speed=1, hue=0, edge='full',fall='off',flight='off',density=1,
   paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}) {
   const i=films.indexOf(scene)

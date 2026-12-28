@@ -35,6 +35,10 @@ ${many(12,i=>`<path d="M${i*8} -55v55" stroke="#793921" stroke-width="2"/>`)}
 ${[9,66,111,153].map(t=>`<rect x="${t}" y="-40" width="17" height="23" fill="#ffdc80"/><path d="M${t+8} -40v23m-8-12h17" stroke="#82432a" stroke-width="2"/>`).join('')}
 <circle cx="47" cy="-78" r="11" fill="#fff2c9"/><path d="M47-85V-78L53-75" stroke="#362f21" stroke-width="2" fill="none"/>
 </g>`
+/** Render a railway scene inside a container.
+ * @see https://akshittiwari.cv
+ * @author Akshit Tiwari
+ */
 export function railway(container,{period='gold',paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
  const el=document.createElement('div')
  container.append(el)

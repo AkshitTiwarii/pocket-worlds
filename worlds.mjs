@@ -10,6 +10,10 @@ function noise(x,y=0){
  return mix(mix(hash(i),hash(i+1),u),mix(hash(i+457),hash(i+458),u),v)
 }
 export const scenes=['coast','timber','shoal','prairie','metro','orbit','relief','abyss','mesa','signal','embers','aurora','tempest','tideline','eclipse','falls','rally','pagoda','mills','regatta','chalet','airshow','viaduct','fair','record','keys','billiards','pendula','rope','mercury','wax','fabric','sand','prism','grove','wings','pond','silk','seeds','cavern','cranes','terminal','knot','orrery','arcade','press','chart','glass','festival','signature','atlas','hollow','postcard','lanterns','ribbon','blueprint','supper','beacon','saturn','dunes','luna','contour']
+/** Mount an interactive scene in a sized host element.
+ * @see https://akshittiwari.cv
+ * @author Akshit Tiwari
+ */
 export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,train=true,boat=true,wildlife=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
  if(!scenes.includes(scene))throw Error('Unknown scene')
  text=String(text).trim().slice(0,36)||'Akshit'

@@ -1,5 +1,19 @@
 # Pocket Worlds
 
+Build an interactive header or footer with a single JavaScript module.
+
+**[Try the live playground](https://pocketworld.akshittiwari.cv)** · [Akshit Tiwari](https://akshittiwari.cv)
+
+Save `worlds.mjs` beside your HTML file and serve both over HTTP.
+
+```html
+<div id="banner" style="height: 240px"></div>
+<script type="module">
+  import { world } from './worlds.mjs';
+  const view = world(document.querySelector('#banner'), { scene: 'coast' });
+</script>
+```
+
 80 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
 
 ## Pixel art, dither and ASCII
@@ -136,3 +150,11 @@ const train = railway(document.querySelector('#landscape'), {period:'gold'})
 ```
 
 Use `train.play(false)` to pause, `train.play(true)` to resume, `train.seek(4)` to move four seconds into the 24-second loop and `train.destroy()` before unmounting. Switch lighting with `train.timeOfDay('day')`, `'gold'` or `'night'`. The scene crops horizontally in portrait layouts.
+
+## More Open-Source Libraries by Akshit Tiwari
+
+[Presence](https://presence.akshittiwari.cv) · [Blinkkin](https://blinkkin.akshittiwari.cv) · [Doodlekit](https://doodlekit.akshittiwari.cv) · [Chartcoal](https://chartcoal.akshittiwari.cv)  
+[Decoupage](https://decoupage.akshittiwari.cv) · [Holofoil](https://holofoil.akshittiwari.cv) · [Keyart](https://keyart.akshittiwari.cv) · [Lunetta](https://lunetta.akshittiwari.cv)  
+[Partenza](https://partenza.akshittiwari.cv) · [Penned](https://penned.akshittiwari.cv) · [Toran](https://toran.akshittiwari.cv)
+
+[Explore the collection](https://akshittiwari.cv) · If this saved you time, drop a [⭐ on GitHub](https://github.com/AkshitTiwarii/pocket-worlds) or follow [@akshittiwarii](https://x.com/akshittiwarii).

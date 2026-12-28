@@ -1,0 +1,27 @@
+# Pocket Worlds
+
+Build an interactive header or footer with a single JavaScript module.
+
+**[Try the live playground](https://pocketworld.akshittiwari.cv)** · [Akshit Tiwari](https://akshittiwari.cv)
+
+Save `worlds.mjs` beside your HTML file and serve both over HTTP.
+
+```html
+<div id="banner" style="height: 240px"></div>
+<script type="module">
+  import { world } from './worlds.mjs';
+  const view = world(document.querySelector('#banner'), { scene: 'coast' });
+</script>
+```
+
+## API
+
+Vanilla HTML and JavaScript with zero runtime dependencies. In React, Vue or Svelte, mount after the host exists and call view.destroy() on unmount. No npm manifest is provided.
+
+```js
+export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,train=true,boat=true,wildlife=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={})
+```
+
+Use view.play(false) to pause. See README.md for cinema.mjs and railway.mjs.
+
+[Source](https://github.com/AkshitTiwarii/pocket-worlds)

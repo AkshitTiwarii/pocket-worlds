@@ -1,10 +1,12 @@
 # Pocket Worlds
 
-67 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
+74 interactive headers and footers for portfolios and small sites. Vanilla JavaScript, no build step or external services.
 
 ## Illustrated films
 
-Choose **4K films** in the [gallery](https://pocket-worlds-bay.vercel.app/?scene=moonwater). Under **Get code**, download the selected MP4 alongside `cinema.mjs`. Serve both over HTTP. Each silent 3840 × 2160 loop combines enlarged panoramic illustration with motion rendered at UHD resolution. Only the selected movie loads. Playback pauses offscreen and respects reduced motion.
+Choose **4K films** in the [gallery](https://pocket-worlds-bay.vercel.app/?scene=moonwater). Under **Get code**, download the selected MP4 alongside `cinema.mjs`. Serve both over HTTP. Seven eight-second films use procedurally animated scenery rendered at 3840 × 2160. The ten earlier six-second films combine enlarged panoramic artwork with UHD motion. All are silent.
+
+Use `fall` (off, rain, snow, leaves, petals), `flight` (off, butterflies, swifts, dragonflies, fireflies) and `density` (0.5, 1, 2) for optional layers. Change them without restarting playback via `player.layers({fall:'off', flight:'swifts', density:1})`. These options apply to the player. MP4 files contain the base scene alone. Only the selected movie loads. Playback pauses offscreen and respects reduced motion.
 
 ```js
 import { cinema } from './cinema.mjs'

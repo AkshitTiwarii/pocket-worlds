@@ -1,3 +1,4 @@
+/*! pocket-worlds v0.0.0 | MIT License | https://akshittiwari.cv */
 // Pocket Worlds | canvas scenes in a 460-unit design space
 const {sin,cos,PI,sqrt,abs,floor,exp,min,max,pow,hypot}=Math, tau=PI*2
 const frac=x=>x-floor(x)
@@ -14,13 +15,15 @@ export const scenes=['coast','timber','shoal','prairie','metro','orbit','relief'
  * @see https://akshittiwari.cv
  * @author Akshit Tiwari
  */
-export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,train=true,boat=true,wildlife=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
+export function world(host,{showCredit=false,scene='coast',text='Akshit',seed=7,speed=1,hue=0,train=true,boat=true,wildlife=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
  if(!scenes.includes(scene))throw Error('Unknown scene')
  text=String(text).trim().slice(0,36)||'Akshit'
  const view=document.createElement('canvas'),h=460
  view.style.cssText='display:block;width:100%;height:100%;pointer-events:auto'
  view.setAttribute('aria-hidden','true')
  host.append(view)
+ const credit = createCredit({ showCredit })
+ if (credit) host.append(credit)
  let w,scale,c,slow=0,ratio=1,base,draw,t=0,last=0,id,visible=false,x=-900,y=-900,dt=0,tap=0,breeze=0
  function canvas(){
   const el=document.createElement('canvas')
@@ -2128,7 +2131,19 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,tra
  tint(hue)
  return {play(on){paused=!on;sync()},get paused(){return paused},tint,
   pace(value){speed=Number(value)},remix(value){seed=Number(value);resize()},
-  destroy(){clearTimeout(release);io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',sync);cancelAnimationFrame(id);view.remove()}
+  destroy(){clearTimeout(release);io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',sync);cancelAnimationFrame(id);credit?.remove();view.remove()}
  }
 }
 
+
+/** No DOM access until explicitly enabled. Mount the returned node in a positioned host. */
+function createCredit({ showCredit = false } = {}) {
+  if (showCredit !== true) return null
+  const link = document.createElement('a')
+  link.href = 'https://akshittiwari.cv'
+  link.target = '_blank'
+  link.rel = 'noopener'
+  link.textContent = 'Built with Pocket Worlds'
+  link.style.cssText = 'position:absolute;right:8px;bottom:8px;z-index:2;padding:5px 8px;border-radius:6px;background:Canvas;color:CanvasText;font:12px/1.4 system-ui;text-decoration:underline;text-underline-offset:2px;pointer-events:auto'
+  return link
+}

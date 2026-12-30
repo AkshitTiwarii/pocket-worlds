@@ -25,3 +25,5 @@ export function world(host,{scene='coast',text='Akshit',seed=7,speed=1,hue=0,tra
 Use view.play(false) to pause. See README.md for cinema.mjs and railway.mjs.
 
 [Source](https://github.com/AkshitTiwarii/pocket-worlds)
+
+[Canonical documentation](https://akshittiwari.cv/libraries/pocket-worlds) · [Community showcase](https://akshittiwari.cv/showcase)

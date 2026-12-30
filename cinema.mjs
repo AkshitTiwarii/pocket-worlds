@@ -1,3 +1,4 @@
+/*! pocket-worlds v0.0.0 | MIT License | https://akshittiwari.cv */
 export const films = 'moonwater orchard bellflower highland ink cirrus sunday canal shrine reef road salt afterhours harbour elm summit lumen'.split(' ')
 
 // Place the selected MP4 beside this module.
@@ -5,7 +6,7 @@ export const films = 'moonwater orchard bellflower highland ink cirrus sunday ca
  * @see https://akshittiwari.cv
  * @author Akshit Tiwari
  */
-export function cinema(host, {scene='moonwater', speed=1, hue=0, edge='full',fall='off',flight='off',density=1,
+export function cinema(host, {showCredit=false,scene='moonwater', speed=1, hue=0, edge='full',fall='off',flight='off',density=1,
   paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}) {
   const i=films.indexOf(scene)
   if(i<0) throw new RangeError('Unknown film')
@@ -32,6 +33,8 @@ export function cinema(host, {scene='moonwater', speed=1, hue=0, edge='full',fal
   }
   box.append(retry)
   host.append(box)
+ const credit = createCredit({ showCredit })
+ if (credit) host.append(credit)
   let visible=false,closed=false
   function sync(){
     retry.hidden=true
@@ -63,7 +66,7 @@ export function cinema(host, {scene='moonwater', speed=1, hue=0, edge='full',fal
     }
   }
   return {layers:effects.set,pace,tint,play(on){paused=!on;sync();for(const a of box.getAnimations({subtree:true}))on?a.play():a.pause()},
-    destroy(){closed=true;effects.stop();observer.disconnect();video.pause();video.removeAttribute('src');video.load();box.remove()}}
+    destroy(){closed=true;effects.stop();observer.disconnect();video.pause();video.removeAttribute('src');video.load();credit?.remove();box.remove()}}
 }
 
 // The movie is the clock, including for seeking and changing playback speed.
@@ -165,3 +168,15 @@ function atmosphere(box, video) {
   return {set,stop(){resize.disconnect();video.onplaying=video.onpause=video.onseeked=null;cancelAnimationFrame(raf)}}
 }
 
+
+/** No DOM access until explicitly enabled. Mount the returned node in a positioned host. */
+function createCredit({ showCredit = false } = {}) {
+  if (showCredit !== true) return null
+  const link = document.createElement('a')
+  link.href = 'https://akshittiwari.cv'
+  link.target = '_blank'
+  link.rel = 'noopener'
+  link.textContent = 'Built with Pocket Worlds'
+  link.style.cssText = 'position:absolute;right:8px;bottom:8px;z-index:2;padding:5px 8px;border-radius:6px;background:Canvas;color:CanvasText;font:12px/1.4 system-ui;text-decoration:underline;text-underline-offset:2px;pointer-events:auto'
+  return link
+}

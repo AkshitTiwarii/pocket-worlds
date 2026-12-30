@@ -1,0 +1,17 @@
+{
+  "name": "pocket-worlds",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "homepage": "https://akshittiwari.cv/libraries/pocket-worlds",
+  "author": {
+    "name": "Akshit Tiwari",
+    "url": "https://akshittiwari.cv/libraries/pocket-worlds"
+  },
+  "funding": [
+    {
+      "type": "individual",
+      "url": "https://akshittiwari.cv/libraries/pocket-worlds"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+/*! pocket-worlds v0.0.0 | MIT License | https://akshittiwari.cv */
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const fract=x=>x-Math.floor(x)
 const noise=n=>fract(Math.sin(n*239.4+55)*3692)
@@ -39,9 +40,11 @@ ${[9,66,111,153].map(t=>`<rect x="${t}" y="-40" width="17" height="23" fill="#ff
  * @see https://akshittiwari.cv
  * @author Akshit Tiwari
  */
-export function railway(container,{period='gold',paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
+export function railway(container,{showCredit=false,period='gold',paused=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
  const el=document.createElement('div')
  container.append(el)
+ const credit = createCredit({ showCredit })
+ if (credit) container.append(credit)
  const root=el.attachShadow({mode:'open'})
  root.innerHTML=`<style>
  :host{display:block;width:100%;height:100%;overflow:hidden;--sky:#f8c885;--light:#fff2ce;--ridge:#ce9262;--hills:#9f7553;--trees:#5b6548;--front:#293f33;--window:#ffe490}
@@ -110,5 +113,17 @@ export function railway(container,{period='gold',paused=matchMedia('(prefers-red
  }
  function play(on){cancelAnimationFrame(frame);prev=0;paused=!on;if(on)frame=requestAnimationFrame(tick)}
  el.setAttribute('period',period);render();play(!paused)
- return {play,get paused(){return paused},get seconds(){return time%24},timeOfDay(value){el.setAttribute('period',value)},seek(seconds){time=seconds;render()},destroy(){play(false);el.remove()}}
+ return {play,get paused(){return paused},get seconds(){return time%24},timeOfDay(value){el.setAttribute('period',value)},seek(seconds){time=seconds;render()},destroy(){play(false);credit?.remove();el.remove()}}
+}
+
+/** No DOM access until explicitly enabled. Mount the returned node in a positioned host. */
+function createCredit({ showCredit = false } = {}) {
+  if (showCredit !== true) return null
+  const link = document.createElement('a')
+  link.href = 'https://akshittiwari.cv'
+  link.target = '_blank'
+  link.rel = 'noopener'
+  link.textContent = 'Built with Pocket Worlds'
+  link.style.cssText = 'position:absolute;right:8px;bottom:8px;z-index:2;padding:5px 8px;border-radius:6px;background:Canvas;color:CanvasText;font:12px/1.4 system-ui;text-decoration:underline;text-underline-offset:2px;pointer-events:auto'
+  return link
 }
